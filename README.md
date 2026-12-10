@@ -11,6 +11,7 @@ Proyecto de PMDM 26/27. App Android en Kotlin con login y un listado de videojue
 |---|---|---|
 | 1.0 | Planificación, login y pantalla con CardView | (rama `feature`, commits anteriores) |
 | 1.1 | RecyclerView con borrado, clase POJO, adaptador y listener | [docs/version-1.1.md](docs/version-1.1.md) |
+| 1.2 | CRUD completo con DialogFragment, repositorio en memoria, listado horizontal y registro | [docs/version-1.2.md](docs/version-1.2.md) |
 
 ## Estructura de paquetes
 

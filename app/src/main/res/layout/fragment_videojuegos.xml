@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla del fragmento con el listado vertical de videojuegos -->
+<!-- Fragmento 2: listado vertical de videojuegos con el CRUD y el boton flotante + -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -11,6 +11,16 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingBottom="8dp" />
+        android:paddingBottom="88dp" />
+
+    <!-- Boton flotante +: abre el dialogo de crear un videojuego nuevo -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_anadirVideojuego"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Añadir videojuego"
+        android:src="@drawable/ic_anadir" />
 
 </FrameLayout>

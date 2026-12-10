@@ -1,35 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pantalla principal de la app. Dentro lleva el contenedor del fragmento de videojuegos -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+Pantalla principal de la app con los DOS contenedores de fragmentos:
+  1. Arriba: fragmento con el listado horizontal de plataformas (peso 1)
+  2. Abajo: fragmento con el listado vertical de videojuegos y su CRUD (peso 4)
+Con pesos 1 y 4 el de arriba se queda con 1/5 del espacio = 20% de la altura (lo maximo que pide el profesor).
+Es la misma idea que el ejemplo de los apuntes de dos fragmentos estaticos con layout_weight.
+-->
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#EEF0F8"
+    android:orientation="vertical"
     tools:context=".activities.MainActivity">
 
     <TextView
         android:id="@+id/textView_main_bienvenida"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
         android:text="Mis videojuegos"
         android:textColor="#000000"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:textSize="20sp"
+        android:textStyle="bold" />
 
+    <!-- Contenedor de Fragmento 1: listado horizontal (maximo 20% de la altura) -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainer_plataformas"
+        android:name="com.proyectoaet1.login_y_cardview.fragment.PlataformasFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Contenedor de Fragmento 2: listado vertical con el CRUD -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/fragmentContainer_videojuegos"
         android:name="com.proyectoaet1.login_y_cardview.fragment.VideojuegosFragment"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView_main_bienvenida" />
+        android:layout_weight="4" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.appcompat.widget.LinearLayoutCompat>

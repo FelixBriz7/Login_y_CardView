@@ -27,7 +27,10 @@ class VideojuegosFragment : Fragment() {
         return binding.root;
     }
 
-    //Cuando la vista ya existe, montamos el RecyclerView y el Controller
+    /*
+    Cuando la vista ya existe, montamos el RecyclerView y el Controller.
+    OJO al orden: primero el LayoutManager, porque el Controller lo necesita para hacer scroll
+     */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState);
         initRecyclerView();

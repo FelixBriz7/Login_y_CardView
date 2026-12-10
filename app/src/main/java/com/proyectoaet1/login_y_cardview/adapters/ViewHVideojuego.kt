@@ -27,6 +27,14 @@ class ViewHVideojuego(
 
     private fun setOnClickListener() {
 
+        //Lapiz: igual que la papelera, pero avisamos de que queremos editar
+        binding.buttonItemEditar.setOnClickListener {
+            val posicion = bindingAdapterPosition;
+            if (posicion != RecyclerView.NO_POSITION) {
+                listener.onEditarVideojuego(posicion);
+            }
+        }
+
         binding.buttonItemBorrar.setOnClickListener {
             /*
             bindingAdapterPosition nos dice que posicion de la lista ocupa ahora esta tarjeta.

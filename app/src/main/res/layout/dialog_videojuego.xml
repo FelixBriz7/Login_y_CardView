@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Formulario del dialogo de alta y edicion. Es el mismo para los dos casos (lo reutilizamos) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="Videojuego"
+            android:src="@drawable/ic_videojuego" />
+
+        <EditText
+            android:id="@+id/editText_dialog_nombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Nombre del videojuego"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editText_dialog_plataforma"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Plataforma (PS5, PC, Switch...)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editText_dialog_genero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Genero (Aventura, Deportes...)"
+            android:inputType="text" />
+
+        <EditText
+            android:id="@+id/editText_dialog_anio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="Año de salida"
+            android:inputType="number"
+            android:maxLength="4" />
+
+    </LinearLayout>
+</ScrollView>

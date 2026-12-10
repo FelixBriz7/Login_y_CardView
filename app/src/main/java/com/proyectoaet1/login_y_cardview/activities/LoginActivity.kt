@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.proyectoaet1.login_y_cardview.databinding.ActivityLoginBinding
+import com.proyectoaet1.login_y_cardview.fragment.dialogs.DialogRegistro
 
 class LoginActivity : AppCompatActivity() {
 
@@ -29,6 +30,11 @@ class LoginActivity : AppCompatActivity() {
         //Boton Validar: ahora solo llama a iniciarLogin, que es quien hace todo el trabajo
         loginBinding.buttonLoginValidar.setOnClickListener {
             iniciarLogin();
+        }
+
+        //Boton Registrarse: abre el dialogo de registro
+        loginBinding.buttonLoginRegistro.setOnClickListener {
+            abrirRegistro();
         }
 
     }
@@ -64,5 +70,21 @@ class LoginActivity : AppCompatActivity() {
     //estaLogeado es la "lista de invitados": devuelve true si el usuario y la contraseña coinciden
     private fun estaLogeado(usuario: String, password: String): Boolean {
         return usuario == MYUSER && password == MYPASS;
+    }
+
+    /*
+    Mostramos el DialogFragment de registro. Desde un Activity el "encargado" de los
+    fragmentos es supportFragmentManager. Los datos que escribe el usuario nos llegan
+    aqui, al Activity del Login, y de momento solo informamos con un Toast
+     */
+    private fun abrirRegistro() {
+        val dialog = DialogRegistro { usuario, email, password ->
+            if (usuario.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Registro cancelado: faltan datos", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Usuario $usuario registrado con el email $email", Toast.LENGTH_LONG).show();
+            }
+        };
+        dialog.show(supportFragmentManager, "Registro");
     }
 }

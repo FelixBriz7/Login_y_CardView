@@ -9,4 +9,7 @@ interface OnVideojuegoListener {
 
     //Se llama cuando pulsamos la papelera de una tarjeta. Le pasamos la posicion
     fun onBorrarVideojuego(posicion: Int);
+
+    //Se llama cuando pulsamos el lapiz de una tarjeta
+    fun onEditarVideojuego(posicion: Int);
 }
