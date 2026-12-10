@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Grafo de navegacion (Navigation component). Es el "mapa del metro" de la app:
+cada <fragment> es una estacion (destino) y cada <action> es una linea que une dos estaciones.
+El NavHostFragment del MainActivity es el "anden" donde se muestra la estacion en la que estamos.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/videojuegosFragment">
+
+    <!-- Estacion de salida: el listado vertical con el CRUD -->
+    <fragment
+        android:id="@+id/videojuegosFragment"
+        android:name="com.proyectoaet1.login_y_cardview.fragment.VideojuegosFragment"
+        android:label="Mis videojuegos"
+        tools:layout="@layout/fragment_videojuegos">
+
+        <!-- Linea que nos lleva al detalle de un videojuego -->
+        <action
+            android:id="@+id/action_videojuegos_to_detalle"
+            app:destination="@id/detalleVideojuegoFragment" />
+    </fragment>
+
+    <!-- Estacion del detalle. Necesita saber QUE videojuego mostrar: le pasamos su posicion -->
+    <fragment
+        android:id="@+id/detalleVideojuegoFragment"
+        android:name="com.proyectoaet1.login_y_cardview.fragment.DetalleVideojuegoFragment"
+        android:label="Detalle del videojuego"
+        tools:layout="@layout/fragment_detalle_videojuego">
+
+        <argument
+            android:name="posicion"
+            app:argType="integer"
+            android:defaultValue="0" />
+    </fragment>
+
+</navigation>

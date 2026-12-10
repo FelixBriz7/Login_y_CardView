@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-Pantalla principal de la app con los DOS contenedores de fragmentos:
-  1. Arriba: fragmento con el listado horizontal de plataformas (peso 1)
-  2. Abajo: fragmento con el listado vertical de videojuegos y su CRUD (peso 4)
+Pantalla principal de la app:
+  - Toolbar arriba: muestra el titulo de la pantalla y la flecha de volver (la gestiona Navigation).
+  - Contenedor de Fragmento 1: listado horizontal de plataformas (peso 1).
+  - Contenedor de Fragmento 2: NavHostFragment de Navigation component (peso 4). Empieza en el
+    listado vertical con el CRUD y desde ahi navegamos al detalle de un videojuego.
 Con pesos 1 y 4 el de arriba se queda con 1/5 del espacio = 20% de la altura (lo maximo que pide el profesor).
-Es la misma idea que el ejemplo de los apuntes de dos fragmentos estaticos con layout_weight.
 -->
 <androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -15,16 +17,14 @@ Es la misma idea que el ejemplo de los apuntes de dos fragmentos estaticos con l
     android:orientation="vertical"
     tools:context=".activities.MainActivity">
 
-    <TextView
-        android:id="@+id/textView_main_bienvenida"
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_main"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="16dp"
-        android:paddingTop="12dp"
-        android:text="Mis videojuegos"
-        android:textColor="#000000"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:layout_height="?attr/actionBarSize"
+        android:background="#3F51B5"
+        app:navigationIconTint="#FFFFFF"
+        app:subtitleTextColor="#DDE1FF"
+        app:titleTextColor="#FFFFFF" />
 
     <!-- Contenedor de Fragmento 1: listado horizontal (maximo 20% de la altura) -->
     <androidx.fragment.app.FragmentContainerView
@@ -34,12 +34,18 @@ Es la misma idea que el ejemplo de los apuntes de dos fragmentos estaticos con l
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Contenedor de Fragmento 2: listado vertical con el CRUD -->
+    <!--
+    Contenedor de Fragmento 2: ahora es un NavHostFragment.
+    - app:navGraph le dice que "mapa" usar.
+    - app:defaultNavHost="true" hace que el boton atras del movil vuelva por el grafo.
+    -->
     <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/fragmentContainer_videojuegos"
-        android:name="com.proyectoaet1.login_y_cardview.fragment.VideojuegosFragment"
+        android:id="@+id/navHost_main"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="4" />
+        android:layout_weight="4"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph" />
 
 </androidx.appcompat.widget.LinearLayoutCompat>

@@ -12,4 +12,7 @@ interface OnVideojuegoListener {
 
     //Se llama cuando pulsamos el lapiz de una tarjeta
     fun onEditarVideojuego(posicion: Int);
+
+    //Se llama cuando pulsamos en la tarjeta entera: nos lleva al detalle (Navigation)
+    fun onClickVideojuego(posicion: Int);
 }

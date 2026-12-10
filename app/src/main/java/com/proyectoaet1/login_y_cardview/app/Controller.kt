@@ -1,6 +1,9 @@
 package com.proyectoaet1.login_y_cardview.app
 
 import android.widget.Toast
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
+import com.proyectoaet1.login_y_cardview.R
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.proyectoaet1.login_y_cardview.adapters.AdapterVideojuego
 import com.proyectoaet1.login_y_cardview.fragment.VideojuegosFragment
@@ -100,5 +103,19 @@ class Controller(val fragment: VideojuegosFragment) : OnVideojuegoListener {
         adapterVideojuego.notifyItemRemoved(posicion);
         //Los Toast necesitan el contexto del Activity, por eso usamos requireContext()
         Toast.makeText(fragment.requireContext(), "Videojuego borrado", Toast.LENGTH_SHORT).show();
+    }
+
+    // ---------------- NAVEGACION AL DETALLE ----------------
+
+    /*
+    Al pulsar una tarjeta usamos Navigation component: le pedimos al NavController del fragmento
+    que siga la "linea" action_videojuegos_to_detalle del nav_graph, y en la "mochila" (Bundle)
+    le metemos la posicion del juego para que el detalle sepa cual mostrar
+     */
+    override fun onClickVideojuego(posicion: Int) {
+        fragment.findNavController().navigate(
+            R.id.action_videojuegos_to_detalle,
+            bundleOf("posicion" to posicion)
+        );
     }
 }

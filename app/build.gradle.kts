@@ -46,6 +46,10 @@ dependencies {
     //Version 1.1: RecyclerView para los listados y Fragment para meterlos dentro de fragmentos
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.fragment.ktx)
+
+    //Ampliacion 1.2: Navigation component (NavHostFragment, nav_graph y NavController)
+    implementation(libs.androidx.navigation.fragment.ktx)
+    implementation(libs.androidx.navigation.ui.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
